@@ -8,9 +8,9 @@ Reload the page and wait about 10 seconds. If it still isn't there, open **Exten
 
 Expected. The script lives inside your own copy of the sheet, and Google shows this for any script that isn't published to its Marketplace. Click **Advanced > Go to ... (unsafe)**. You can read every line of the code in this repository before you allow it.
 
-## "OpenAI rejected the API key (HTTP 401)"
+## "rejected the API key (HTTP 401)"
 
-- Check `Settings!B2` for extra spaces or a cut-off key.
+- Use **AI Expense Tools > Set API Key** and paste the key again. Copy it fresh from your provider; a missing character is the usual cause.
 - Check `Settings!B3` matches the key: an OpenAI key (`sk-...`) won't work with `Gemini`, and the other way round.
 - For OpenAI, make sure the account has credit under **Billing**.
 
@@ -42,9 +42,17 @@ Yes. Select the rows on **Transactions** and use **Re-run Selected Rows**. It ov
 
 No. Results are written as plain values once. Opening, sorting or recalculating the sheet never calls the AI.
 
-## Is my API key safe in the sheet?
+## Where is my API key stored? Can people I share the sheet with see it?
 
-The key is stored in `Settings!B2` of your own copy. Anyone you share the sheet with can see it, so don't share the sheet with edit or view access unless you trust them, or remove the key first. You can also set a monthly spend limit in your OpenAI or Google account.
+It's stored in the script's private *User Properties* for your Google account, not in any cell. People you share the sheet with can't see it, and it isn't included when someone makes a copy. Anyone else using a shared copy needs to run **Set API Key** with their own key. To delete it, use **Remove API Key**. Setting a monthly spend limit in your OpenAI or Google account is still a good idea.
+
+## "No API key saved yet"
+
+Use **AI Expense Tools > Set API Key**. If you're on a shared copy, the key saved by the sheet's owner doesn't carry over to you; set your own.
+
+## I typed my key into a Settings cell
+
+That's fine. The next time you run the menu, the script moves the key into private storage and replaces the cell with "Saved privately". If the sheet was shared while the key was visible, rotate the key in your provider's dashboard to be safe.
 
 ## My bank's dates or amounts look wrong
 

@@ -26,24 +26,32 @@ Pick one provider.
 
 | Cell | What to enter |
 | --- | --- |
-| `B2` | Your API key |
 | `B3` | `OpenAI` or `Gemini` (use the dropdown) |
 | `A7:A18` | Your tax categories. The defaults follow Schedule C; rename or replace any of them. |
 
 ![Settings tab](../assets/settings.png)
 
-## 4. Authorize the script (one time)
+## 4. Authorize the script and save your key (one time)
 
 1. Reload the sheet. After a few seconds an **AI Expense Tools** menu appears to the right of **Help**.
-2. Click **AI Expense Tools > Test API Connection**.
+2. Click **AI Expense Tools > Set API Key**.
 3. Google shows **Authorization required**. Click **Continue** and pick your account.
 4. You may see **Google hasn't verified this app**. That's normal for a script that lives inside your own sheet. Click **Advanced**, then **Go to AI Expense Categorizer (unsafe)**.
 5. Review the permissions and click **Allow**.
-6. Run **Test API Connection** again. You should see "OpenAI is connected" (or Gemini).
+6. Click **Set API Key** again, paste your key and click **OK**. It's saved privately to your account, not in a cell.
+7. Click **Test API Connection**. You should see "OpenAI is connected" (or Gemini).
 
 ![Authorization screens](../assets/authorize.gif)
 
 The script can only reach this spreadsheet and your chosen AI provider. The full permission list is in [`src/appsscript.json`](../src/appsscript.json).
+
+## About your API key
+
+The key is never typed into a cell. **Set API Key** saves it in the script's private storage for your Google account (Apps Script *User Properties*). That means:
+
+- Nobody you share the sheet with can see it, and each person who uses a shared copy sets their own key.
+- It isn't copied when someone makes a copy of the sheet.
+- **Remove API Key** deletes it. You can also delete or rotate the key at any time from your OpenAI or Google account.
 
 ## 5. Categorize
 
@@ -61,4 +69,4 @@ The script can only reach this spreadsheet and your chosen AI provider. The full
 2. Replace the contents of `Code.gs` with [`src/Code.gs`](../src/Code.gs).
 3. Add a script file named `AiClient` and paste [`src/AiClient.gs`](../src/AiClient.gs).
 4. Click the gear (**Project Settings**), tick **Show "appsscript.json" manifest file**, and replace it with [`src/appsscript.json`](../src/appsscript.json).
-5. Create `Settings` and `Transactions` tabs laid out as in step 3 and 5 above, save, and reload the sheet.
+5. Create `Settings` and `Transactions` tabs laid out as in steps 3 and 5 above, save, reload the sheet and use **Set API Key**.

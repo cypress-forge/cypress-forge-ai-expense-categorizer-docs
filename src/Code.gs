@@ -17,7 +17,7 @@
 var EXP = {
   SETTINGS_SHEET: 'Settings',
   TX_SHEET: 'Transactions',
-  API_KEY_CELL: 'B2',
+  API_KEY_CELL: 'B2',      // Status text only; the key itself is stored privately.
   PROVIDER_CELL: 'B3',
   CATEGORIES_RANGE: 'A7:A18',
   HEADER_ROWS: 1,          // Row 1 holds the column headers.
@@ -43,6 +43,9 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('AI Expense Tools')
     .addItem('Categorize Unprocessed Rows', 'categorizeUnprocessedRows')
+    .addSeparator()
+    .addItem('Set API Key', 'setApiKey')
+    .addItem('Remove API Key', 'removeApiKey')
     .addSeparator()
     .addItem('Re-run Selected Rows', 'rerunSelectedRows')
     .addItem('Test API Connection', 'testApiConnection')
@@ -268,21 +271,18 @@ function matchAllowed_(value, allowed) {
 
 function readExpenseSettings_() {
   var settings = getSheetOrThrow_(EXP.SETTINGS_SHEET);
-  var apiKey = String(settings.getRange(EXP.API_KEY_CELL).getValue()).trim();
   var provider = String(settings.getRange(EXP.PROVIDER_CELL).getValue()).trim();
   var categories = settings.getRange(EXP.CATEGORIES_RANGE).getValues()
     .map(function (r) { return String(r[0]).trim(); })
     .filter(function (c) { return c !== ''; });
 
-  if (!apiKey) {
-    throw new Error('Add your API key to Settings!' + EXP.API_KEY_CELL + ' first (see the Start Here tab).');
-  }
   if (provider !== 'OpenAI' && provider !== 'Gemini') {
     throw new Error('Set Settings!' + EXP.PROVIDER_CELL + ' to "OpenAI" or "Gemini".');
   }
   if (!categories.length) {
     throw new Error('Settings!' + EXP.CATEGORIES_RANGE + ' needs at least one tax category.');
   }
+  var apiKey = requireApiKey_(settings, EXP.API_KEY_CELL);
   return { apiKey: apiKey, provider: provider, categories: categories };
 }
 

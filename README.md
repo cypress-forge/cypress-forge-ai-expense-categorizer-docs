@@ -12,7 +12,7 @@ This repository holds the open-source Apps Script behind the sheet, the setup gu
 | Tab | What happens there |
 | --- | --- |
 | **Start Here** | Four-step quickstart and a walkthrough of Google's one-time authorization screen. |
-| **Settings** | Your API key (`B2`), provider (`OpenAI` or `Gemini` in `B3`) and 12 editable Schedule C categories (`A7:A18`). |
+| **Settings** | Provider (`OpenAI` or `Gemini` in `B3`) and 12 editable Schedule C categories (`A7:A18`). Your API key is entered through the menu and stored privately, not in a cell. |
 | **Transactions** | Paste `Date`, `Raw Bank Description`, `Amount`, `Account` into `A:D`. The menu **AI Expense Tools > Categorize Unprocessed Rows** fills `E:I`: Clean Merchant, Category, Tax Deductible?, Confidence and a short AI Note. |
 | **Tax Summary** | `SUMIFS` and `COUNTIFS` totals: gross spend, deductible estimate (meals counted at 50%), flagged count and a category rollup. |
 | **Review Queue** | A live `FILTER` of every row marked `Review`, so you only check the uncertain ones. |
@@ -34,6 +34,10 @@ You use your own OpenAI or Google Gemini API key, so there is no subscription an
 | Google Gemini | `gemini-2.5-flash` | about $0.15 (or $0 on Gemini's free tier, within its limits) |
 
 \*Estimated from list prices when this was written: around 2,000 input and 1,250 output tokens per 25-row batch. Check [OpenAI pricing](https://openai.com/api/pricing/) and [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) for current rates.
+
+## Bring your own key, kept private
+
+Your key is entered with **AI Expense Tools > Set API Key** and saved to your Google account's private script storage, never in a cell. People you share the sheet with can't see it, and it doesn't travel with copies of the sheet.
 
 ## How the script works
 
