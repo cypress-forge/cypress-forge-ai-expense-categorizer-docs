@@ -12,7 +12,7 @@ This repository holds the open-source Apps Script behind the sheet, the setup gu
 | Tab | What happens there |
 | --- | --- |
 | **Start Here** | Four-step quickstart and a walkthrough of Google's one-time authorization screen. |
-| **Settings** | Provider (`OpenAI` or `Gemini` in `B3`) and 12 editable Schedule C categories (`A7:A18`). Your API key is entered through the menu and stored privately, not in a cell. |
+| **Settings** | Provider (`OpenAI` or `Gemini` in `B3`), whether your bank shows purchases as positive or negative numbers (`B5`), and 12 editable Schedule C categories (`A7:A18`). Your API key is entered through the menu and stored privately, not in a cell. |
 | **Transactions** | Paste `Date`, `Raw Bank Description`, `Amount`, `Account` into `A:D`. The menu **AI Expense Tools > Categorize Unprocessed Rows** fills `E:I`: Clean Merchant, Category, Tax Deductible?, Confidence and a short AI Note. |
 | **Tax Summary** | `SUMIFS` and `COUNTIFS` totals: gross spend, deductible estimate (meals counted at 50%), flagged count and a category rollup. |
 | **Review Queue** | A live `FILTER` of every row marked `Review`, so you only check the uncertain ones. |
@@ -30,10 +30,12 @@ You use your own OpenAI or Google Gemini API key, so there is no subscription an
 
 | Provider | Model | Rough cost per 1,000 transactions* |
 | --- | --- | --- |
-| OpenAI | `gpt-4o-mini` | about $0.05 |
-| Google Gemini | `gemini-2.5-flash` | about $0.15 (or $0 on Gemini's free tier, within its limits) |
+| OpenAI | `gpt-6-luna` | about $0.03 |
+| Google Gemini | `gemini-3.5-flash-lite` | see [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing); a free tier may cover light use |
 
 \*Estimated from list prices when this was written: around 2,000 input and 1,250 output tokens per 25-row batch. Check [OpenAI pricing](https://openai.com/api/pricing/) and [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) for current rates.
+
+**Changing the model.** AI providers retire older models from time to time. Use **AI Expense Tools > Set AI Model** to switch to a newer one (any model name from your provider's model list); leave it blank to go back to the default above. The choice is saved to your account, like your key.
 
 ## Bring your own key, kept private
 

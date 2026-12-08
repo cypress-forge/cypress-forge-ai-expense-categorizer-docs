@@ -27,6 +27,7 @@ Pick one provider.
 | Cell | What to enter |
 | --- | --- |
 | `B3` | `OpenAI` or `Gemini` (use the dropdown) |
+| `B5` | How your bank shows purchases: `Positive numbers` or `Negative numbers`. Open your export: if a $20 purchase shows as `-20.00`, pick Negative. The Tax Summary and the AI both use this. |
 | `A7:A18` | Your tax categories. The defaults follow Schedule C; rename or replace any of them. |
 
 ![Settings tab](../assets/settings.png)
