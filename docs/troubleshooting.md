@@ -14,6 +14,10 @@ Expected. The script lives inside your own copy of the sheet, and Google shows t
 - Check `Settings!B3` matches the key: an OpenAI key (`sk-...`) won't work with `Gemini`, and the other way round.
 - For OpenAI, make sure the account has credit under **Billing**.
 
+## "did not accept the model" (HTTP 404 or 400)
+
+The provider has retired the model or doesn't offer it to your account. Use **AI Expense Tools > Set AI Model** and type a current model name from your provider's model list ([OpenAI models](https://platform.openai.com/docs/models), [Gemini models](https://ai.google.dev/gemini-api/docs/models)), then run **Test API Connection**. Leave the box blank to go back to the default. Finished rows are kept; run the menu again to continue.
+
 ## "Rate limit or quota reached (HTTP 429)"
 
 You've hit your provider's per-minute limit, or run out of credit or free-tier quota. Wait a minute and run the menu again; finished rows are kept. New OpenAI accounts and Gemini's free tier have the lowest limits.

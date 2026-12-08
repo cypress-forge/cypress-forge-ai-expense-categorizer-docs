@@ -46,6 +46,7 @@ function onOpen() {
     .addSeparator()
     .addItem('Set API Key', 'setApiKey')
     .addItem('Remove API Key', 'removeApiKey')
+    .addItem('Set AI Model', 'setAiModel')
     .addSeparator()
     .addItem('Re-run Selected Rows', 'rerunSelectedRows')
     .addItem('Test API Connection', 'testApiConnection')
@@ -310,4 +311,11 @@ function reportResult_(result, total) {
   }
   lines.push('', 'Check the Review Queue tab for rows that need a quick look.');
   SpreadsheetApp.getUi().alert(lines.join('\n'));
+}
+
+/** Provider from Settings, for the Set AI Model menu ("OpenAI", "Gemini" or ''). */
+function readProviderForModelMenu_() {
+  var sheet = SpreadsheetApp.getActive().getSheetByName(EXP.SETTINGS_SHEET);
+  var value = sheet ? String(sheet.getRange(EXP.PROVIDER_CELL).getValue()).trim() : '';
+  return value === 'OpenAI' || value === 'Gemini' ? value : '';
 }
