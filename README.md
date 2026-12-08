@@ -12,7 +12,7 @@ This repository holds the open-source Apps Script behind the sheet, the setup gu
 | Tab | What happens there |
 | --- | --- |
 | **Start Here** | Four-step quickstart and a walkthrough of Google's one-time authorization screen. |
-| **Settings** | Provider (`OpenAI` or `Gemini` in `B3`) and 12 editable Schedule C categories (`A7:A18`). Your API key is entered through the menu and stored privately, not in a cell. |
+| **Settings** | Provider (`OpenAI` or `Gemini` in `B3`), whether your bank shows purchases as positive or negative numbers (`B5`), and 12 editable Schedule C categories (`A7:A18`). Your API key is entered through the menu and stored privately, not in a cell. |
 | **Transactions** | Paste `Date`, `Raw Bank Description`, `Amount`, `Account` into `A:D`. The menu **AI Expense Tools > Categorize Unprocessed Rows** fills `E:I`: Clean Merchant, Category, Tax Deductible?, Confidence and a short AI Note. |
 | **Tax Summary** | `SUMIFS` and `COUNTIFS` totals: gross spend, deductible estimate (meals counted at 50%), flagged count and a category rollup. |
 | **Review Queue** | A live `FILTER` of every row marked `Review`, so you only check the uncertain ones. |
