@@ -31,7 +31,7 @@ You use your own OpenAI or Google Gemini API key, so there is no subscription an
 | Provider | Model | Rough cost per 1,000 transactions* |
 | --- | --- | --- |
 | OpenAI | `gpt-6-luna` | about $0.03 |
-| Google Gemini | `gemini-2.5-flash` | about $0.15 (or $0 on Gemini's free tier, within its limits) |
+| Google Gemini | `gemini-3.5-flash-lite` | see [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing); a free tier may cover light use |
 
 \*Estimated from list prices when this was written: around 2,000 input and 1,250 output tokens per 25-row batch. Check [OpenAI pricing](https://openai.com/api/pricing/) and [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) for current rates.
 
